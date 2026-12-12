@@ -1,0 +1,5 @@
+{
+  "servers": {
+    "clickhound": { "type": "http", "url": "https://clickhound.dev/mcp" }
+  }
+}

@@ -1,0 +1,23 @@
+name: Bug report
+description: Something isn't working
+labels: [bug]
+body:
+  - type: dropdown
+    id: client
+    attributes:
+      label: Client
+      options: [Claude Code, Claude Desktop, Codex, Cursor, VS Code, Windsurf, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options: [Setup / sign-in, list_sites, performance, compare_periods, top_movers, striking_distance, decaying_pages, inspect_url]
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you asked, what you expected, and what you got. Leave out private data like emails or site URLs.
+    validations:
+      required: true
