@@ -18,10 +18,10 @@ https://clickhound.dev/mcp
 ## Claude Code
 
 ```bash
-claude mcp add --transport http clickhound https://clickhound.dev/mcp
+claude mcp add --transport http --scope user clickhound https://clickhound.dev/mcp
 ```
 
-Add `--scope user` to make it available in every project. Then run `/mcp`, choose **clickhound** and authenticate in the browser.
+`--scope user` makes it available in every project. Without it, Claude Code installs it for the current folder only. Then run `/mcp`, choose **clickhound** and authenticate in the browser.
 
 ## Claude Desktop
 
@@ -36,11 +36,11 @@ Add to `~/.codex/config.toml`:
 url = "https://clickhound.dev/mcp"
 ```
 
-Restart Codex. It prompts you to sign in on first use.
+This is the global config, so it works in every project. Restart Codex. It prompts you to sign in on first use.
 
 ## Cursor
 
-Add to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
+Add to `~/.cursor/mcp.json` so it works in every project (a project's `.cursor/mcp.json` only covers that project):
 
 ```json
 {
@@ -54,21 +54,17 @@ Open **Settings → MCP**, check that `clickhound` is enabled and click **Connec
 
 ## VS Code
 
-Add to `.vscode/mcp.json`:
+Run in your terminal to add it to your user profile, so it works in every workspace:
 
-```json
-{
-  "servers": {
-    "clickhound": { "type": "http", "url": "https://clickhound.dev/mcp" }
-  }
-}
+```bash
+code --add-mcp '{"name":"clickhound","type":"http","url":"https://clickhound.dev/mcp"}'
 ```
 
-Start the server from the **MCP: List Servers** command and sign in when prompted.
+Or run **MCP: Open User Configuration** and add the same server there. Start the server from the **MCP: List Servers** command and sign in when prompted.
 
 ## Windsurf
 
-Add to `~/.codeium/windsurf/mcp_config.json`:
+Add to `~/.codeium/windsurf/mcp_config.json` (applies to every project):
 
 ```json
 {
@@ -80,7 +76,7 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 
 ## Other clients
 
-Add a remote MCP server with:
+Add a remote MCP server in the client's user-level (global) config with:
 
 - **Transport:** Streamable HTTP
 - **URL:** `https://clickhound.dev/mcp`

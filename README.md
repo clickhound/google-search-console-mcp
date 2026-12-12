@@ -61,14 +61,14 @@ The first time your agent connects, a browser window opens so you can sign in wi
 ### Claude Code
 
 ```bash
-claude mcp add --transport http clickhound https://clickhound.dev/mcp
+claude mcp add --transport http --scope user clickhound https://clickhound.dev/mcp
 ```
 
-Then run `/mcp` in Claude Code, pick **clickhound** and authenticate.
+`--scope user` makes it available in every project. Then run `/mcp` in Claude Code, pick **clickhound** and authenticate.
 
 ### Codex
 
-Add to `~/.codex/config.toml`:
+Add to `~/.codex/config.toml` (all projects):
 
 ```toml
 [mcp_servers.clickhound]
@@ -77,7 +77,7 @@ url = "https://clickhound.dev/mcp"
 
 ### Cursor
 
-Add to `~/.cursor/mcp.json`:
+Add to `~/.cursor/mcp.json` (all projects):
 
 ```json
 {
@@ -89,14 +89,10 @@ Add to `~/.cursor/mcp.json`:
 
 ### VS Code
 
-Add to `.vscode/mcp.json`:
+Run in your terminal to add it to your user profile (all workspaces):
 
-```json
-{
-  "servers": {
-    "clickhound": { "type": "http", "url": "https://clickhound.dev/mcp" }
-  }
-}
+```bash
+code --add-mcp '{"name":"clickhound","type":"http","url":"https://clickhound.dev/mcp"}'
 ```
 
 ### Claude Desktop and others
@@ -109,6 +105,7 @@ Paste this into any agent and it will add the server itself:
 
 ```text
 Install the ClickHound MCP server so you can read my Google Search Console data.
+Install it at the user (global) level so it works in every project, not only this folder.
 Server URL: https://clickhound.dev/mcp (remote HTTP, sign-in with Google happens in the browser).
 Add it the way your client supports, then call list_sites and show me which sites you can see.
 ```
@@ -164,7 +161,7 @@ Open-source Search Console MCP servers run on your machine. They're a good fit i
 - Only the `webmasters.readonly` scope is requested.
 - Google refresh tokens are encrypted at rest.
 - Agent tokens can be revoked at any time from **Settings → Sign out all**, or by removing ClickHound from your [Google account permissions](https://myaccount.google.com/permissions).
-- ClickHound logs which tool was called, when, and a short reason the agent gives. It doesn't log your prompts or the answers.
+- ClickHound logs each tool call: the tool, the exact arguments the agent passed (site, dates, filters), a short reason and the time. It doesn't log your prompts or the answers.
 
 Details: [privacy policy](https://clickhound.dev/privacy) · Report a vulnerability: [SECURITY.md](SECURITY.md)
 
