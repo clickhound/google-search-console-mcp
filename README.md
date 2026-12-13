@@ -59,6 +59,8 @@ https://clickhound.dev/mcp
 
 The first time your agent connects, a browser window opens so you can sign in with Google and approve read-only access.
 
+Using Claude? Follow the step-by-step [setup guide for Claude](https://clickhound.dev/blog/how-to-connect-google-search-console-to-claude) (web, Desktop and Claude Code).
+
 ### Claude Code
 
 ```bash
