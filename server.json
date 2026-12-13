@@ -4,11 +4,34 @@
   "title": "ClickHound: Google Search Console",
   "description": "Hosted Google Search Console MCP server. Read-only clicks, rankings and index status for your agent.",
   "websiteUrl": "https://clickhound.dev/google-search-console-mcp",
+  "icons": [
+    {
+      "src": "https://clickhound.dev/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    },
+    {
+      "src": "https://clickhound.dev/apple-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    },
+    {
+      "src": "https://clickhound.dev/icon1.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "96x96"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/clickhound/google-search-console-mcp",
     "source": "github"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "remotes": [
     {
       "type": "streamable-http",

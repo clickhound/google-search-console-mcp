@@ -24,6 +24,7 @@
   <img alt="Scope" src="https://img.shields.io/badge/Search_Console-read--only-151618?style=flat-square">
   <img alt="Clients" src="https://img.shields.io/badge/works_with-Claude_Code_%7C_Codex_%7C_Cursor_%7C_VS_Code-151618?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/docs-MIT-151618?style=flat-square">
+  <a href="https://glama.ai/mcp/connectors/dev.clickhound/clickhound"><img alt="ClickHound MCP connector on Glama" src="https://glama.ai/mcp/connectors/dev.clickhound/clickhound/badges/score.svg" height="20"></a>
 </p>
 
 ---
